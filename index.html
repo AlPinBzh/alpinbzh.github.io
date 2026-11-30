@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Liste de Noël d'Alex</title>
+<!-- Miniature WhatsApp / réseaux : l'adresse doit être complète -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liste de Noël d'Alex">
+<meta property="og:description" content="Mes idées de cadeaux, classées par catégorie, avec les liens.">
+<meta property="og:url" content="https://alpinbzh.github.io/noel/">
+<meta property="og:image" content="https://alpinbzh.github.io/noel/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="description" content="Mes idées de cadeaux, classées par catégorie, avec les liens.">
+<style>
+  :root {
+    --fond: #f7f3ec;
+    --carte: #ffffff;
+    --texte: #2b2a28;
+    --doux: #77736b;
+    --rouge: #a8322d;
+    --vert: #2f5d50;
+    --or: #b88a3b;
+    --bord: #e6dfd3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    background: var(--vert);
+    color: #fff;
+    padding: 48px 20px 40px;
+    text-align: center;
+    border-bottom: 4px solid var(--or);
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: clamp(30px, 6vw, 46px);
+    letter-spacing: .5px;
+  }
+  header .maj { opacity: .8; font-size: 14px; }
+  .message {
+    max-width: 680px;
+    margin: 18px auto 0;
+    font-size: 15px;
+    opacity: .95;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(247, 243, 236, .95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--bord);
+    padding: 10px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--vert);
+    border: 1px solid var(--vert);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--vert); color: #fff; }
+  main { max-width: 1000px; margin: 0 auto; padding: 8px 16px 60px; }
+  section { margin-top: 36px; scroll-margin-top: 70px; }
+  section h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 26px;
+    color: var(--rouge);
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--bord);
+  }
+  section h2 small { color: var(--doux); font-size: 15px; font-family: inherit; }
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .cadeau {
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cadeau h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .cadeau .note { margin: 0; color: var(--doux); font-size: 14px; }
+  .cadeau .bas {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .prix { font-weight: 600; }
+  .marchand { color: var(--doux); font-size: 13px; }
+  .bouton {
+    background: var(--rouge);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .bouton:hover { filter: brightness(1.1); }
+  .badge {
+    align-self: flex-start;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f3e8d2;
+    color: #7a5a1f;
+  }
+  .offert { opacity: .55; }
+  .offert h3 { text-decoration: line-through; }
+  .offert .badge { background: #dfe9e5; color: var(--vert); }
+  footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 16px 40px; }
+  .erreur { background: #fde8e6; color: #8a1f1a; padding: 16px; border-radius: 8px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Liste de Noël d'Alex</h1>
+  <div class="maj" id="maj"></div>
+  <p class="message" id="message"></p>
+</header>
+
+<nav id="nav"></nav>
+<main id="contenu"></main>
+<footer>Prix indicatifs relevés à la date de mise à jour, ils peuvent changer.</footer>
+
+<script src="liste.js"></script>
+<script>
+  // Mise en page : rien à modifier ici, tout se passe dans liste.js
+  (function () {
+    const contenu = document.getElementById("contenu");
+
+    if (typeof LISTE === "undefined") {
+      contenu.innerHTML = '<div class="erreur">La liste ne s\'est pas chargée : il y a sans doute une faute de frappe dans liste.js (virgule ou guillemet oublié).</div>';
+      return;
+    }
+
+    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
+
+    const NOMS_MARCHANDS = { amazon: "Amazon", decathlon: "Decathlon", debuyer: "de Buyer", fnac: "Fnac", darty: "Darty", boulanger: "Boulanger", cdiscount: "Cdiscount", leroymerlin: "Leroy Merlin", ikea: "IKEA", garmin: "Garmin" };
+    function marchand(c) {
+      if (c.marchand) return c.marchand;
+      if (!c.lien) return "";
+      try {
+        const base = new URL(c.lien).hostname.replace(/^www\./, "").split(".")[0];
+        return NOMS_MARCHANDS[base] || base.charAt(0).toUpperCase() + base.slice(1);
+      } catch (e) { return ""; }
+    }
+
+    document.getElementById("maj").textContent = "Mise à jour le " + (typeof MISE_A_JOUR !== "undefined" ? MISE_A_JOUR : "");
+    document.getElementById("message").textContent = typeof MESSAGE !== "undefined" ? MESSAGE : "";
+
+    // Regroupement par catégorie
+    const groupes = {};
+    LISTE.forEach(c => {
+      const cat = (c.categorie || "Divers").trim();
+      (groupes[cat] = groupes[cat] || []).push(c);
+    });
+    const ordre = (typeof ORDRE_CATEGORIES !== "undefined" ? ORDRE_CATEGORIES : []).filter(c => groupes[c]);
+    Object.keys(groupes).forEach(c => { if (!ordre.includes(c)) ordre.push(c); });
+
+    // Menu
+    document.getElementById("nav").innerHTML = ordre
+      .map(cat => `<a href="#${slug(cat)}">${esc(cat)} (${groupes[cat].length})</a>`).join("");
+
+    // Sections
+    contenu.innerHTML = ordre.map(cat => `
+      <section id="${slug(cat)}">
+        <h2>${esc(cat)} <small>${groupes[cat].length} idée${groupes[cat].length > 1 ? "s" : ""}</small></h2>
+        <div class="grille">
+          ${groupes[cat].map(c => {
+            const m = marchand(c);
+            const badge = c.statut === "participation" ? '<span class="badge">Cadeau à plusieurs</span>'
+                        : c.statut === "offert" ? '<span class="badge">Déjà offert</span>' : "";
+            return `
+            <article class="cadeau ${c.statut === "offert" ? "offert" : ""}">
+              ${badge}
+              <h3>${esc(c.nom)}</h3>
+              ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+              <div class="bas">
+                <div>
+                  ${c.prix ? `<div class="prix">${esc(c.prix)}</div>` : ""}
+                  ${m ? `<div class="marchand">${esc(m)}</div>` : ""}
+                </div>
+                ${c.lien ? `<a class="bouton" href="${esc(c.lien)}" target="_blank" rel="noopener">Voir le produit</a>` : ""}
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      </section>`).join("");
+  })();
+</script>
+</body>
+</html>
