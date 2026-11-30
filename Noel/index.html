@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Liste de Noël d'Alex</title>
-<!-- Miniature WhatsApp / réseaux : l'adresse doit être complète -->
+<!-- Miniature WhatsApp : ces lignes ne changent pas avec la liste -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liste de Noël d'Alex">
 <meta property="og:description" content="Quelques idées de cadeaux, liste non exhaustive.">
@@ -16,202 +16,508 @@
 <meta name="description" content="Quelques idées de cadeaux, liste non exhaustive.">
 <style>
   :root {
-    --fond: #f7f3ec;
-    --carte: #ffffff;
-    --texte: #2b2a28;
-    --doux: #77736b;
-    --rouge: #a8322d;
-    --vert: #2f5d50;
-    --or: #b88a3b;
-    --bord: #e6dfd3;
+    --fond: #f7f3ec; --carte: #fff; --texte: #2b2a28; --doux: #77736b;
+    --rouge: #a8322d; --vert: #2f5d50; --or: #b88a3b; --bord: #e6dfd3;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--fond);
-    color: var(--texte);
+    margin: 0; background: var(--fond); color: var(--texte);
     font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   header {
-    background: var(--vert);
-    color: #fff;
-    padding: 48px 20px 40px;
-    text-align: center;
-    border-bottom: 4px solid var(--or);
+    background: var(--vert); color: #fff; padding: 48px 20px 40px;
+    text-align: center; border-bottom: 4px solid var(--or);
   }
   header h1 {
-    margin: 0 0 6px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: normal;
-    font-size: clamp(30px, 6vw, 46px);
-    letter-spacing: .5px;
+    margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-weight: normal;
+    font-size: clamp(30px, 6vw, 46px); letter-spacing: .5px;
   }
   header .maj { opacity: .8; font-size: 14px; }
-  .message {
-    max-width: 680px;
-    margin: 18px auto 0;
-    font-size: 15px;
-    opacity: .95;
-  }
+  .message { max-width: 680px; margin: 18px auto 0; font-size: 15px; opacity: .95; white-space: pre-line; }
   nav {
-    position: sticky; top: 0; z-index: 5;
-    background: rgba(247, 243, 236, .95);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--bord);
-    padding: 10px 16px;
+    position: sticky; top: 0; z-index: 5; background: rgba(247, 243, 236, .95);
+    backdrop-filter: blur(6px); border-bottom: 1px solid var(--bord); padding: 10px 16px;
     display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
   }
   nav a {
-    text-decoration: none;
-    color: var(--vert);
-    border: 1px solid var(--vert);
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 14px;
-    white-space: nowrap;
+    text-decoration: none; color: var(--vert); border: 1px solid var(--vert);
+    border-radius: 999px; padding: 5px 14px; font-size: 14px; white-space: nowrap;
   }
   nav a:hover { background: var(--vert); color: #fff; }
   main { max-width: 1000px; margin: 0 auto; padding: 8px 16px 60px; }
   section { margin-top: 36px; scroll-margin-top: 70px; }
   section h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: normal;
-    font-size: 26px;
-    color: var(--rouge);
-    margin: 0 0 14px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--bord);
+    font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 26px;
+    color: var(--rouge); margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--bord);
   }
   section h2 small { color: var(--doux); font-size: 15px; font-family: inherit; }
-  .grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 14px;
-  }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
   .cadeau {
-    background: var(--carte);
-    border: 1px solid var(--bord);
-    border-radius: 12px;
-    padding: 18px;
-    display: flex; flex-direction: column; gap: 8px;
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; gap: 8px;
   }
   .cadeau h3 { margin: 0; font-size: 17px; line-height: 1.35; }
   .cadeau .note { margin: 0; color: var(--doux); font-size: 14px; }
-  .prix { white-space: nowrap; }
   .exemples { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
   .exemple {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none; color: inherit;
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
     padding: 6px; border-radius: 8px; border: 1px solid var(--bord);
   }
   .exemple:hover { background: #faf7f2; border-color: #d6ccbb; }
-  .exemple img {
-    width: 64px; height: 64px; object-fit: contain;
-    background: #fff; border-radius: 6px; flex: none;
-  }
+  .exemple img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 6px; flex: none; }
   .exemple .lib { font-size: 14px; color: var(--rouge); text-decoration: underline; }
   .exemple .infos { font-size: 12px; color: var(--doux); }
   .ajout { margin-top: auto; padding-top: 4px; font-size: 11px; color: var(--doux); }
   .badge {
-    align-self: flex-start;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: .6px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: #f3e8d2;
-    color: #7a5a1f;
+    align-self: flex-start; font-size: 12px; text-transform: uppercase; letter-spacing: .6px;
+    padding: 2px 8px; border-radius: 4px; background: #f3e8d2; color: #7a5a1f;
   }
   .offert { opacity: .55; }
   .offert h3 { text-decoration: line-through; }
   .offert .badge { background: #dfe9e5; color: var(--vert); }
   footer { text-align: center; color: var(--doux); font-size: 13px; padding: 0 16px 40px; }
   .erreur { background: #fde8e6; color: #8a1f1a; padding: 16px; border-radius: 8px; margin-top: 30px; }
+
+  /* ---------- Mode édition ---------- */
+  .edition-seulement { display: none !important; }
+  body.edition .edition-seulement { display: flex !important; }
+  #barre {
+    position: sticky; top: 0; z-index: 10; background: #23463c; color: #fff;
+    padding: 10px 16px; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+    font-size: 14px;
+  }
+  body.edition nav { top: 54px; }
+  #etat { margin-right: 6px; }
+  #etat.non-enregistre { color: #ffd88a; font-weight: 600; }
+  .btn {
+    font: inherit; font-size: 14px; border-radius: 8px; padding: 7px 12px; cursor: pointer;
+    border: 1px solid var(--bord); background: #fff; color: var(--texte);
+  }
+  .btn:hover { filter: brightness(.96); }
+  .btn.principal { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+  .btn.vert { background: var(--vert); border-color: var(--vert); color: #fff; }
+  .btn.petit { font-size: 13px; padding: 4px 10px; }
+  .btn.danger { color: var(--rouge); border-color: #e9c3c0; }
+  .btn.danger.confirmer { background: var(--rouge); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .actions-carte { gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--bord); }
+  .ajouter-ici {
+    border: 2px dashed var(--bord); border-radius: 12px; background: transparent; color: var(--doux);
+    min-height: 90px; align-items: center; justify-content: center; cursor: pointer; font: inherit;
+  }
+  .ajouter-ici:hover { border-color: var(--vert); color: var(--vert); }
+  .entete-edition { justify-content: center; margin-top: 16px; }
+
+  dialog {
+    border: none; border-radius: 14px; padding: 0; width: min(560px, 94vw);
+    max-height: 90vh; box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  }
+  dialog::backdrop { background: rgba(30, 30, 30, .45); }
+  dialog form { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  dialog h2 { margin: 0; font-family: Georgia, serif; font-weight: normal; color: var(--vert); }
+  dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--doux); }
+  dialog input, dialog select, dialog textarea {
+    font: inherit; font-size: 15px; color: var(--texte); padding: 8px 10px;
+    border: 1px solid #d6ccbb; border-radius: 8px; width: 100%;
+  }
+  dialog textarea { min-height: 80px; resize: vertical; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bloc-exemple { border: 1px solid var(--bord); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #fcfaf6; }
+  .bloc-exemple .tete { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+  .apercu-photo { width: 56px; height: 56px; object-fit: contain; border-radius: 6px; background: #fff; border: 1px solid var(--bord); }
+  .pied { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+  .aide { font-size: 13px; color: var(--doux); margin: 0; }
+  .aide ol { margin: 6px 0 0; padding-left: 20px; }
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50;
+    background: #2b2a28; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px;
+    display: none; max-width: 92vw; text-align: center;
+  }
+  @media (max-width: 520px) { .deux { grid-template-columns: 1fr; } body.edition nav { top: 0; position: static; } }
 </style>
 </head>
 <body>
+
+<div id="barre" class="edition-seulement">
+  <span id="etat">Mode édition</span>
+  <button class="btn petit" id="b-ajouter" type="button">Ajouter un cadeau</button>
+  <button class="btn petit" id="b-annuler" type="button" disabled>Annuler les changements</button>
+  <button class="btn principal petit" id="b-enregistrer" type="button" disabled>Enregistrer</button>
+  <button class="btn petit" id="b-jeton" type="button">Clé d'accès</button>
+</div>
 
 <header>
   <h1 id="titre">Liste de Noël d'Alex</h1>
   <div class="maj" id="maj"></div>
   <p class="message" id="message"></p>
+  <div class="entete-edition edition-seulement">
+    <button class="btn petit" id="b-entete" type="button">Modifier le titre et le message</button>
+  </div>
 </header>
 
 <nav id="nav"></nav>
 <main id="contenu"></main>
-<footer>Prix indicatifs relevés à la date de mise à jour, ils peuvent changer.</footer>
+<footer>Prix indicatifs relevés à la date d'ajout, ils peuvent changer.</footer>
+<div id="toast"></div>
 
-<script src="liste.js"></script>
+<!-- Fiche d'un cadeau -->
+<dialog id="d-fiche">
+  <form method="dialog" id="f-fiche">
+    <h2 id="fiche-titre">Cadeau</h2>
+    <label>Idée de cadeau
+      <input name="nom" required placeholder="ex. Chalumeau de cuisine">
+    </label>
+    <div class="deux">
+      <label>Catégorie
+        <input name="categorie" list="liste-categories" required placeholder="ex. Cuisine">
+      </label>
+      <label>Statut
+        <select name="statut">
+          <option value="">Normal</option>
+          <option value="participation">Cadeau à plusieurs</option>
+          <option value="offert">Déjà offert (barré)</option>
+        </select>
+      </label>
+    </div>
+    <div class="deux">
+      <label>Précision (facultatif)
+        <input name="note" placeholder="ex. Taille M">
+      </label>
+      <label>Date d'ajout
+        <input name="ajout" placeholder="jj/mm/aaaa">
+      </label>
+    </div>
+    <div id="zone-exemples" style="display:flex;flex-direction:column;gap:10px"></div>
+    <button class="btn" type="button" id="b-ajout-exemple">Ajouter un exemple (lien)</button>
+    <div class="pied">
+      <button class="btn" type="button" data-fermer>Annuler</button>
+      <button class="btn vert" type="submit">Valider</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="liste-categories"></datalist>
+
+<!-- Titre et message -->
+<dialog id="d-entete">
+  <form method="dialog" id="f-entete">
+    <h2>Titre et message</h2>
+    <label>Titre <input name="titre" required></label>
+    <label>Message du haut <textarea name="message"></textarea></label>
+    <div class="pied">
+      <button class="btn" type="button" data-fermer>Annuler</button>
+      <button class="btn vert" type="submit">Valider</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Clé d'accès GitHub -->
+<dialog id="d-jeton">
+  <form method="dialog" id="f-jeton">
+    <h2>Clé d'accès GitHub</h2>
+    <div class="aide">
+      Pour enregistrer, la page a besoin d'une clé qui l'autorise à écrire dans ton dépôt.
+      Elle est gardée uniquement dans ce navigateur, sur cet appareil.
+      <ol>
+        <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">cette page GitHub</a>.</li>
+        <li>Nom : liste-noel. Expiration : la durée que tu veux.</li>
+        <li>Repository access : Only select repositories, puis alpinbzh.github.io.</li>
+        <li>Permissions : Contents, puis Read and write.</li>
+        <li>Generate token, copie la clé et colle-la ici.</li>
+      </ol>
+    </div>
+    <label>Clé <input name="jeton" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    <div class="pied">
+      <button class="btn danger" type="button" id="b-oublier">Oublier la clé</button>
+      <button class="btn" type="button" data-fermer>Fermer</button>
+      <button class="btn vert" type="submit">Utiliser cette clé</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
-  // Mise en page : rien à modifier ici, tout se passe dans liste.js
-  (function () {
-    const contenu = document.getElementById("contenu");
+(function () {
+  // ---------- Réglages ----------
+  const DEPOT = { proprio: "AlPinBzh", nom: "alpinbzh.github.io", fichier: "Noel/liste.json", branche: "main" };
+  const CLE_STOCKAGE = "liste-noel-jeton";
+  const EDITION = new URLSearchParams(location.search).has("edition");
 
-    if (typeof LISTE === "undefined") {
-      contenu.innerHTML = '<div class="erreur">La liste ne s\'est pas chargée : il y a sans doute une faute de frappe dans liste.js (virgule ou guillemet oublié).</div>';
-      return;
-    }
+  // ---------- Outils ----------
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
+  const aujourdhui = () => new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const versB64 = t => { const o = new TextEncoder().encode(t); let b = ""; o.forEach(x => b += String.fromCharCode(x)); return btoa(b); };
+  const depuisB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+  const lireJeton = () => { try { return localStorage.getItem(CLE_STOCKAGE) || ""; } catch (e) { return ""; } };
+  const ecrireJeton = v => { try { v ? localStorage.setItem(CLE_STOCKAGE, v) : localStorage.removeItem(CLE_STOCKAGE); } catch (e) {} };
 
-    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
+  function toast(texte, duree) {
+    const t = $("#toast"); t.textContent = texte; t.style.display = "block";
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = "none", duree || 3500);
+  }
 
-    const NOMS_MARCHANDS = { amazon: "Amazon", decathlon: "Decathlon", debuyer: "de Buyer", fnac: "Fnac", darty: "Darty", boulanger: "Boulanger", cdiscount: "Cdiscount", leroymerlin: "Leroy Merlin", ikea: "IKEA", garmin: "Garmin" };
-    function marchand(c) {
-      if (c.marchand) return c.marchand;
-      if (!c.lien) return "";
-      try {
-        const base = new URL(c.lien).hostname.replace(/^www\./, "").split(".")[0];
-        return NOMS_MARCHANDS[base] || base.charAt(0).toUpperCase() + base.slice(1);
-      } catch (e) { return ""; }
-    }
+  const NOMS_MARCHANDS = { amazon: "Amazon", decathlon: "Decathlon", debuyer: "de Buyer", fnac: "Fnac", darty: "Darty", boulanger: "Boulanger", cdiscount: "Cdiscount", leroymerlin: "Leroy Merlin", ikea: "IKEA", garmin: "Garmin" };
+  function marchand(e) {
+    if (e.marchand) return e.marchand;
+    try {
+      const base = new URL(e.lien).hostname.replace(/^www\./, "").split(".")[0];
+      return NOMS_MARCHANDS[base] || base.charAt(0).toUpperCase() + base.slice(1);
+    } catch (x) { return ""; }
+  }
 
-    if (typeof TITRE !== "undefined") { document.title = TITRE; document.getElementById("titre").textContent = TITRE; }
-    document.getElementById("maj").textContent = "Mise à jour le " + (typeof MISE_A_JOUR !== "undefined" ? MISE_A_JOUR : "");
-    document.getElementById("message").textContent = typeof MESSAGE !== "undefined" ? MESSAGE : "";
+  // ---------- État ----------
+  let data = null;          // la liste affichée
+  let enregistre = "";      // la version enregistrée (texte), pour savoir s'il y a des changements
+  let sha = null;           // version du fichier sur GitHub
+  const aChange = () => JSON.stringify(data) !== enregistre;
 
-    // Regroupement par catégorie
-    const groupes = {};
-    LISTE.forEach(c => {
-      const cat = (c.categorie || "Divers").trim();
-      (groupes[cat] = groupes[cat] || []).push(c);
+  // ---------- API GitHub ----------
+  const urlApi = `https://api.github.com/repos/${DEPOT.proprio}/${DEPOT.nom}/contents/${DEPOT.fichier}`;
+  async function api(methode, corps) {
+    const r = await fetch(methode === "GET" ? urlApi + "?ref=" + DEPOT.branche + "&t=" + Date.now() : urlApi, {
+      method: methode,
+      headers: { "Authorization": "Bearer " + lireJeton(), "Accept": "application/vnd.github+json" },
+      body: corps ? JSON.stringify(corps) : undefined,
+      cache: "no-store"
     });
-    const ordre = (typeof ORDRE_CATEGORIES !== "undefined" ? ORDRE_CATEGORIES : []).filter(c => groupes[c]);
+    let json = null; try { json = await r.json(); } catch (e) {}
+    if (!r.ok) { const err = new Error((json && json.message) || ("Erreur " + r.status)); err.status = r.status; throw err; }
+    return json;
+  }
+
+  // ---------- Chargement ----------
+  async function charger() {
+    try {
+      if (EDITION && lireJeton()) {
+        const f = await api("GET");
+        data = JSON.parse(depuisB64(f.content)); sha = f.sha;
+      } else {
+        const r = await fetch("liste.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw new Error("liste.json introuvable");
+        data = await r.json();
+      }
+      enregistre = JSON.stringify(data);
+      afficher();
+    } catch (e) {
+      if (EDITION && (e.status === 401 || e.status === 403 || e.status === 404)) {
+        toast("La clé d'accès ne fonctionne pas (" + e.message + "). Vérifie-la.", 6000);
+        ouvrirJeton();
+      }
+      if (!data) $("#contenu").innerHTML = '<div class="erreur">La liste n\'a pas pu se charger. Réessaie dans un instant.</div>';
+    }
+  }
+
+  // ---------- Affichage ----------
+  function afficher() {
+    document.title = data.titre || "Liste de Noël";
+    $("#titre").textContent = data.titre || "";
+    $("#maj").textContent = data.miseAJour ? "Mise à jour le " + data.miseAJour : "";
+    $("#message").textContent = data.message || "";
+
+    const groupes = {};
+    data.cadeaux.forEach((c, i) => {
+      const cat = (c.categorie || "Divers").trim();
+      (groupes[cat] = groupes[cat] || []).push({ c, i });
+    });
+    const ordre = (data.ordreCategories || []).filter(c => groupes[c]);
     Object.keys(groupes).forEach(c => { if (!ordre.includes(c)) ordre.push(c); });
 
-    // Menu
-    document.getElementById("nav").innerHTML = ordre
-      .map(cat => `<a href="#${slug(cat)}">${esc(cat)} (${groupes[cat].length})</a>`).join("");
+    $("#liste-categories").innerHTML = [...new Set([...(data.ordreCategories || []), ...Object.keys(groupes)])]
+      .map(c => `<option value="${esc(c)}">`).join("");
 
-    // Sections
-    contenu.innerHTML = ordre.map(cat => `
+    $("#nav").innerHTML = ordre.map(cat => `<a href="#${slug(cat)}">${esc(cat)} (${groupes[cat].length})</a>`).join("");
+
+    $("#contenu").innerHTML = ordre.map(cat => `
       <section id="${slug(cat)}">
         <h2>${esc(cat)} <small>${groupes[cat].length} idée${groupes[cat].length > 1 ? "s" : ""}</small></h2>
         <div class="grille">
-          ${groupes[cat].map(c => {
-            const ex = (c.exemples || []).filter(e => e && e.lien);
-            const badge = c.statut === "participation" ? '<span class="badge">Cadeau à plusieurs</span>'
-                        : c.statut === "offert" ? '<span class="badge">Déjà offert</span>' : "";
-            const lignes = ex.map((e, i) => {
-              const m = marchand(e);
-              const lib = ex.length > 1 ? "Exemple " + (i + 1) : "Exemple";
-              const infos = [m, e.prix].filter(Boolean).map(esc).join(" · ");
-              return `<a class="exemple" href="${esc(e.lien)}" target="_blank" rel="noopener">
-                  ${e.photo ? `<img src="${esc(e.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-                  <span><span class="lib">${lib}</span>${infos ? `<br><span class="infos">${infos}</span>` : ""}</span>
-                </a>`;
-            }).join("");
-            return `
-            <article class="cadeau ${c.statut === "offert" ? "offert" : ""}">
-              ${badge}
-              <h3>${esc(c.nom)}</h3>
-              ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
-              ${lignes ? `<div class="exemples">${lignes}</div>` : ""}
-              ${c.ajout ? `<div class="ajout">Ajouté le ${esc(c.ajout)}</div>` : ""}
-            </article>`;
-          }).join("")}
+          ${groupes[cat].map(({ c, i }) => carte(c, i)).join("")}
+          <button type="button" class="ajouter-ici edition-seulement" data-ajouter="${esc(cat)}">+ Ajouter dans ${esc(cat)}</button>
         </div>
-      </section>`).join("");
-  })();
+      </section>`).join("") || (EDITION ? '<p style="text-align:center;margin-top:40px">La liste est vide. Clique sur « Ajouter un cadeau ».</p>' : "");
+
+    majBarre();
+  }
+
+  function carte(c, i) {
+    const ex = (c.exemples || []).filter(e => e && e.lien);
+    const badge = c.statut === "participation" ? '<span class="badge">Cadeau à plusieurs</span>'
+                : c.statut === "offert" ? '<span class="badge">Déjà offert</span>' : "";
+    const lignes = ex.map((e, k) => {
+      const m = marchand(e);
+      const lib = ex.length > 1 ? "Exemple " + (k + 1) : "Exemple";
+      const infos = [m, e.prix].filter(Boolean).map(esc).join(" · ");
+      return `<a class="exemple" href="${esc(e.lien)}" target="_blank" rel="noopener">
+          ${e.photo ? `<img src="${esc(e.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+          <span><span class="lib">${lib}</span>${infos ? `<br><span class="infos">${infos}</span>` : ""}</span>
+        </a>`;
+    }).join("");
+    return `
+      <article class="cadeau ${c.statut === "offert" ? "offert" : ""}">
+        ${badge}
+        <h3>${esc(c.nom)}</h3>
+        ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+        ${lignes ? `<div class="exemples">${lignes}</div>` : ""}
+        ${c.ajout ? `<div class="ajout">Ajouté le ${esc(c.ajout)}</div>` : ""}
+        <div class="actions-carte edition-seulement">
+          <button type="button" class="btn petit" data-modifier="${i}">Modifier</button>
+          <button type="button" class="btn petit danger" data-supprimer="${i}">Supprimer</button>
+        </div>
+      </article>`;
+  }
+
+  function majBarre() {
+    if (!EDITION) return;
+    const ch = aChange();
+    $("#etat").textContent = ch ? "Modifications non enregistrées" : "Mode édition : tout est enregistré";
+    $("#etat").className = ch ? "non-enregistre" : "";
+    $("#b-enregistrer").disabled = !ch;
+    $("#b-annuler").disabled = !ch;
+  }
+
+  // ---------- Fiche cadeau ----------
+  let indexEnCours = null; // null = nouveau cadeau
+
+  function blocExemple(e, k) {
+    const d = document.createElement("div");
+    d.className = "bloc-exemple";
+    d.innerHTML = `
+      <div class="tete"><span>Exemple ${k + 1}</span>
+        <button type="button" class="btn petit danger" data-retirer-exemple>Retirer</button></div>
+      <label>Lien du produit <input data-champ="lien" type="url" placeholder="https://..." value="${esc(e.lien)}"></label>
+      <div class="deux">
+        <label>Prix <input data-champ="prix" placeholder="ex. 19,99 €" value="${esc(e.prix)}"></label>
+        <label>Marchand (facultatif) <input data-champ="marchand" placeholder="déduit du lien" value="${esc(e.marchand)}"></label>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <label style="flex:1">Adresse de la photo (clic droit sur la photo du produit, « Copier l'adresse de l'image »)
+          <input data-champ="photo" type="url" placeholder="https://..." value="${esc(e.photo)}"></label>
+        <img class="apercu-photo" alt="" referrerpolicy="no-referrer" ${e.photo ? `src="${esc(e.photo)}"` : 'style="visibility:hidden"'}>
+      </div>`;
+    const inPhoto = d.querySelector('[data-champ="photo"]'), img = d.querySelector(".apercu-photo");
+    inPhoto.addEventListener("input", () => {
+      if (inPhoto.value.trim()) { img.src = inPhoto.value.trim(); img.style.visibility = "visible"; }
+      else img.style.visibility = "hidden";
+    });
+    d.querySelector("[data-retirer-exemple]").addEventListener("click", () => { d.remove(); renumeroter(); });
+    return d;
+  }
+  function renumeroter() {
+    document.querySelectorAll("#zone-exemples .bloc-exemple .tete span").forEach((s, k) => s.textContent = "Exemple " + (k + 1));
+  }
+
+  function ouvrirFiche(i, categorieParDefaut) {
+    indexEnCours = i;
+    const c = i == null
+      ? { nom: "", categorie: categorieParDefaut || "", note: "", statut: "", ajout: aujourdhui(), exemples: [{ lien: "", prix: "", photo: "", marchand: "" }] }
+      : JSON.parse(JSON.stringify(data.cadeaux[i]));
+    const f = $("#f-fiche");
+    $("#fiche-titre").textContent = i == null ? "Nouveau cadeau" : "Modifier le cadeau";
+    f.nom.value = c.nom || ""; f.categorie.value = c.categorie || ""; f.note.value = c.note || "";
+    f.statut.value = c.statut || ""; f.ajout.value = c.ajout || "";
+    const zone = $("#zone-exemples"); zone.innerHTML = "";
+    (c.exemples || []).forEach((e, k) => zone.appendChild(blocExemple(e, k)));
+    $("#d-fiche").showModal();
+    if (i == null) f.nom.focus();
+  }
+
+  $("#b-ajout-exemple").addEventListener("click", () => {
+    const zone = $("#zone-exemples");
+    zone.appendChild(blocExemple({ lien: "", prix: "", photo: "", marchand: "" }, zone.children.length));
+  });
+
+  $("#f-fiche").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const f = ev.target;
+    const exemples = [...document.querySelectorAll("#zone-exemples .bloc-exemple")].map(b => {
+      const o = {}; b.querySelectorAll("[data-champ]").forEach(inp => o[inp.dataset.champ] = inp.value.trim()); return o;
+    }).filter(e => e.lien);
+    const c = {
+      nom: f.nom.value.trim(), categorie: f.categorie.value.trim(), ajout: f.ajout.value.trim(),
+      note: f.note.value.trim(), statut: f.statut.value, exemples
+    };
+    if (!c.nom || !c.categorie) return;
+    if (indexEnCours == null) data.cadeaux.push(c); else data.cadeaux[indexEnCours] = c;
+    if (!(data.ordreCategories || []).includes(c.categorie)) (data.ordreCategories = data.ordreCategories || []).push(c.categorie);
+    $("#d-fiche").close();
+    afficher();
+    toast("Changement noté. Pense à cliquer sur « Enregistrer ».");
+  });
+
+  // ---------- Titre et message ----------
+  $("#b-entete").addEventListener("click", () => {
+    const f = $("#f-entete"); f.titre.value = data.titre || ""; f.message.value = data.message || "";
+    $("#d-entete").showModal();
+  });
+  $("#f-entete").addEventListener("submit", ev => {
+    ev.preventDefault();
+    data.titre = ev.target.titre.value.trim(); data.message = ev.target.message.value.trim();
+    $("#d-entete").close(); afficher();
+  });
+
+  // ---------- Clé d'accès ----------
+  function ouvrirJeton() { $("#f-jeton").jeton.value = ""; $("#d-jeton").showModal(); }
+  $("#b-jeton").addEventListener("click", ouvrirJeton);
+  $("#f-jeton").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const v = ev.target.jeton.value.trim();
+    if (!v) return;
+    ecrireJeton(v); $("#d-jeton").close();
+    if (!aChange()) charger(); else toast("Clé enregistrée sur cet appareil.");
+  });
+  $("#b-oublier").addEventListener("click", () => { ecrireJeton(""); $("#d-jeton").close(); toast("Clé effacée de cet appareil."); });
+
+  // ---------- Boutons généraux ----------
+  document.querySelectorAll("[data-fermer]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+  $("#b-ajouter").addEventListener("click", () => ouvrirFiche(null));
+  $("#b-annuler").addEventListener("click", () => { data = JSON.parse(enregistre); afficher(); toast("Changements annulés."); });
+
+  $("#contenu").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.modifier != null) ouvrirFiche(+b.dataset.modifier);
+    else if (b.dataset.ajouter != null) ouvrirFiche(null, b.dataset.ajouter);
+    else if (b.dataset.supprimer != null) {
+      if (!b.classList.contains("confirmer")) {
+        b.classList.add("confirmer"); b.textContent = "Confirmer la suppression";
+        setTimeout(() => { if (b.isConnected) { b.classList.remove("confirmer"); b.textContent = "Supprimer"; } }, 4000);
+        return;
+      }
+      data.cadeaux.splice(+b.dataset.supprimer, 1);
+      afficher();
+      toast("Cadeau retiré. Pense à cliquer sur « Enregistrer ».");
+    }
+  });
+
+  $("#b-enregistrer").addEventListener("click", async () => {
+    if (!lireJeton()) { ouvrirJeton(); return; }
+    const bouton = $("#b-enregistrer"); bouton.disabled = true; bouton.textContent = "Enregistrement...";
+    try {
+      if (!sha) { const f = await api("GET"); sha = f.sha; }
+      data.miseAJour = aujourdhui();
+      const texte = JSON.stringify(data, null, 2) + "\n";
+      const r = await api("PUT", { message: "Mise à jour de la liste de Noël", content: versB64(texte), sha, branch: DEPOT.branche });
+      sha = r.content.sha;
+      enregistre = JSON.stringify(data);
+      afficher();
+      toast("Enregistré. Visible par tous d'ici une à deux minutes.", 5000);
+    } catch (e) {
+      if (e.status === 409) toast("La liste a été modifiée ailleurs entre-temps. Recharge la page puis refais ta modification.", 8000);
+      else if (e.status === 401 || e.status === 403 || e.status === 404) { toast("Clé refusée par GitHub (" + e.message + ").", 6000); ouvrirJeton(); }
+      else toast("Échec de l'enregistrement : " + e.message, 6000);
+    } finally {
+      bouton.textContent = "Enregistrer"; majBarre();
+    }
+  });
+
+  window.addEventListener("beforeunload", ev => { if (EDITION && data && aChange()) { ev.preventDefault(); ev.returnValue = ""; } });
+
+  // ---------- Démarrage ----------
+  if (EDITION) {
+    document.body.classList.add("edition");
+    if (!lireJeton()) ouvrirJeton();
+  }
+  charger();
+})();
 </script>
 </body>
 </html>
