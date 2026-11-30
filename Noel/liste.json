@@ -7,7 +7,8 @@
     "Gourmandises",
     "Sport",
     "High-tech",
-    "Divers"
+    "Divers",
+    "Linge de maison"
   ],
   "cadeaux": [
     {
@@ -84,6 +85,30 @@
       "ajout": "30/11/2026",
       "note": "Achetée le 29/11 pendant le Black Friday. Participation complète ou partielle.",
       "statut": "participation",
+      "exemples": []
+    },
+    {
+      "nom": "2 taies d'oreiller",
+      "categorie": "Linge de maison",
+      "ajout": "01/12/2026",
+      "note": "Tailles et motifs à confirmer",
+      "statut": "",
+      "exemples": []
+    },
+    {
+      "nom": "Housse de couette",
+      "categorie": "Linge de maison",
+      "ajout": "01/12/2026",
+      "note": "Tailles et motifs à confirmer",
+      "statut": "",
+      "exemples": []
+    },
+    {
+      "nom": "Drap de dessous",
+      "categorie": "Linge de maison",
+      "ajout": "01/12/2026",
+      "note": "Tailles et motifs à confirmer",
+      "statut": "",
       "exemples": []
     }
   ]
