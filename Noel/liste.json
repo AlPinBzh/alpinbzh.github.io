@@ -85,7 +85,14 @@
       "ajout": "30/11/2026",
       "note": "Achetée le 29/11 pendant le Black Friday. Participation complète ou partielle.",
       "statut": "participation",
-      "exemples": []
+      "exemples": [
+        {
+          "lien": "https://www.decathlon.fr/p/montre-connectee-garmin-venu-4-45mm/385910/m9028317",
+          "prix": "399,99 €",
+          "marchand": "",
+          "photo": "https://contents.mediadecathlon.com/p3038066/k$a08bbe2e15f64726aac13dd7c1cae0ab/picture.jpg?format=auto&f=400x0"
+        }
+      ]
     },
     {
       "nom": "2 taies d'oreiller",
