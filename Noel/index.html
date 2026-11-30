@@ -8,12 +8,12 @@
 <!-- Miniature WhatsApp / réseaux : l'adresse doit être complète -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liste de Noël d'Alex">
-<meta property="og:description" content="Mes idées de cadeaux, classées par catégorie, avec les liens.">
+<meta property="og:description" content="Quelques idées de cadeaux, liste non exhaustive.">
 <meta property="og:url" content="https://alpinbzh.github.io/Noel/">
 <meta property="og:image" content="https://alpinbzh.github.io/Noel/apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="description" content="Mes idées de cadeaux, classées par catégorie, avec les liens.">
+<meta name="description" content="Quelques idées de cadeaux, liste non exhaustive.">
 <style>
   :root {
     --fond: #f7f3ec;
@@ -97,23 +97,21 @@
   }
   .cadeau h3 { margin: 0; font-size: 17px; line-height: 1.35; }
   .cadeau .note { margin: 0; color: var(--doux); font-size: 14px; }
-  .cadeau .bas {
-    margin-top: auto;
-    padding-top: 8px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  .prix { white-space: nowrap; }
+  .exemples { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .exemple {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: inherit;
+    padding: 6px; border-radius: 8px; border: 1px solid var(--bord);
   }
-  .prix { font-weight: 600; }
-  .marchand { color: var(--doux); font-size: 13px; }
-  .bouton {
-    background: var(--rouge);
-    color: #fff;
-    text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    white-space: nowrap;
+  .exemple:hover { background: #faf7f2; border-color: #d6ccbb; }
+  .exemple img {
+    width: 64px; height: 64px; object-fit: contain;
+    background: #fff; border-radius: 6px; flex: none;
   }
-  .bouton:hover { filter: brightness(1.1); }
+  .exemple .lib { font-size: 14px; color: var(--rouge); text-decoration: underline; }
+  .exemple .infos { font-size: 12px; color: var(--doux); }
+  .ajout { margin-top: auto; padding-top: 4px; font-size: 11px; color: var(--doux); }
   .badge {
     align-self: flex-start;
     font-size: 12px;
@@ -134,7 +132,7 @@
 <body>
 
 <header>
-  <h1>Liste de Noël d'Alex</h1>
+  <h1 id="titre">Liste de Noël d'Alex</h1>
   <div class="maj" id="maj"></div>
   <p class="message" id="message"></p>
 </header>
@@ -167,6 +165,7 @@
       } catch (e) { return ""; }
     }
 
+    if (typeof TITRE !== "undefined") { document.title = TITRE; document.getElementById("titre").textContent = TITRE; }
     document.getElementById("maj").textContent = "Mise à jour le " + (typeof MISE_A_JOUR !== "undefined" ? MISE_A_JOUR : "");
     document.getElementById("message").textContent = typeof MESSAGE !== "undefined" ? MESSAGE : "";
 
@@ -189,21 +188,25 @@
         <h2>${esc(cat)} <small>${groupes[cat].length} idée${groupes[cat].length > 1 ? "s" : ""}</small></h2>
         <div class="grille">
           ${groupes[cat].map(c => {
-            const m = marchand(c);
+            const ex = (c.exemples || []).filter(e => e && e.lien);
             const badge = c.statut === "participation" ? '<span class="badge">Cadeau à plusieurs</span>'
                         : c.statut === "offert" ? '<span class="badge">Déjà offert</span>' : "";
+            const lignes = ex.map((e, i) => {
+              const m = marchand(e);
+              const lib = ex.length > 1 ? "Exemple " + (i + 1) : "Exemple";
+              const infos = [m, e.prix].filter(Boolean).map(esc).join(" · ");
+              return `<a class="exemple" href="${esc(e.lien)}" target="_blank" rel="noopener">
+                  ${e.photo ? `<img src="${esc(e.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+                  <span><span class="lib">${lib}</span>${infos ? `<br><span class="infos">${infos}</span>` : ""}</span>
+                </a>`;
+            }).join("");
             return `
             <article class="cadeau ${c.statut === "offert" ? "offert" : ""}">
               ${badge}
               <h3>${esc(c.nom)}</h3>
               ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
-              <div class="bas">
-                <div>
-                  ${c.prix ? `<div class="prix">${esc(c.prix)}</div>` : ""}
-                  ${m ? `<div class="marchand">${esc(m)}</div>` : ""}
-                </div>
-                ${c.lien ? `<a class="bouton" href="${esc(c.lien)}" target="_blank" rel="noopener">Voir le produit</a>` : ""}
-              </div>
+              ${lignes ? `<div class="exemples">${lignes}</div>` : ""}
+              ${c.ajout ? `<div class="ajout">Ajouté le ${esc(c.ajout)}</div>` : ""}
             </article>`;
           }).join("")}
         </div>
