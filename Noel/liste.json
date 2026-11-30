@@ -101,7 +101,14 @@
       "ajout": "01/12/2026",
       "note": "Tailles et motifs à confirmer",
       "statut": "",
-      "exemples": []
+      "exemples": [
+        {
+          "lien": "https://www.bonsoirs.com/fr-fr/products/housse-de-couette-percale-de-coton-120-fils-rayure-club-rouge?size=260x240",
+          "prix": "105 € (260 x 240)",
+          "marchand": "",
+          "photo": "https://cdn.shopify.com/s/files/1/2171/4151/files/BONSOIRS-LINGEDELIT-PERCALEDECOTON-RAYURE-CLUB-ROUGE-PP-1-GADS.jpg?width=400"
+        }
+      ]
     },
     {
       "nom": "Drap de dessous",
