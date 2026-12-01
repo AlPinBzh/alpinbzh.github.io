@@ -160,6 +160,27 @@
           "photo": "https://m.media-amazon.com/images/I/51ir+Mw7hPL._AC_SX300_.jpg"
         }
       ]
+    },
+    {
+      "nom": "Chicken loop pour ma barre de kite Duotone Trust Bar 2021",
+      "categorie": "Sport",
+      "ajout": "01/12/2026",
+      "note": "Pour remplacer celui qui est cassé. Taille à confirmer : S (16,5 cm) ou L (24 cm).",
+      "statut": "",
+      "exemples": [
+        {
+          "lien": "https://www.duotonesports.com/fr/products/chicken-loop-trust-click-wsb-foil-ss18-onw-44210-8131",
+          "prix": "39,90 €",
+          "marchand": "",
+          "photo": "https://www.duotonesports.com/system/product_picture_gallery_pictures/files/602c/df30/244f/7d00/a900/0015/original/DTK_44210-8131.png?format=webp&width=400&height=400&aspect_ratio=400:400"
+        },
+        {
+          "lien": "https://www.kitemana.com/duotone-kiteboarding/chicken-loop-trust-click-wsb-foil-84702",
+          "prix": "39,90 €",
+          "marchand": "",
+          "photo": "https://images.kitemana.com/h293/281908.jpg"
+        }
+      ]
     }
   ]
 }
