@@ -145,6 +145,21 @@
           "photo": "https://m.media-amazon.com/images/I/81PKdh4CnQL._AC_SX300_.jpg"
         }
       ]
+    },
+    {
+      "nom": "Panier vapeur en bambou",
+      "categorie": "Cuisine",
+      "ajout": "01/12/2026",
+      "note": "",
+      "statut": "",
+      "exemples": [
+        {
+          "lien": "https://www.amazon.fr/dp/B0B4SRY624?th=1",
+          "prix": "24,95 €",
+          "marchand": "",
+          "photo": "https://m.media-amazon.com/images/I/51ir+Mw7hPL._AC_SX300_.jpg"
+        }
+      ]
     }
   ]
 }
