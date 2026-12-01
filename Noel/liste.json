@@ -124,6 +124,27 @@
       "note": "Tailles et motifs à confirmer",
       "statut": "",
       "exemples": []
+    },
+    {
+      "nom": "Bracelet de rechange (22 mm) pour la Venu 4 (45 mm)",
+      "categorie": "High-tech",
+      "ajout": "01/12/2026",
+      "note": "",
+      "statut": "",
+      "exemples": [
+        {
+          "lien": "https://www.amazon.fr/dp/B08TZYTZQF?th=1&psc=1",
+          "prix": "17,99 €",
+          "marchand": "",
+          "photo": "https://m.media-amazon.com/images/I/71enYA+27BL._AC_SX300_.jpg"
+        },
+        {
+          "lien": "https://www.amazon.fr/dp/B00WBUM69K?th=1&psc=1",
+          "prix": "10,99 €",
+          "marchand": "",
+          "photo": "https://m.media-amazon.com/images/I/81PKdh4CnQL._AC_SX300_.jpg"
+        }
+      ]
     }
   ]
 }
